@@ -22,7 +22,7 @@ repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags --optimiz
 
 # --- Clone Device Tree ---
 rm -rf device/xiaomi
-git clone https://github.com/MurtazaKolachi/device_xiaomi_apollo -b luna device/xiaomi/apollo && \
+git clone https://github.com/MurtazaKolachi/device_xiaomi_apollo -b luna-16 device/xiaomi/apollo && \
 git clone https://github.com/MurtazaKolachi/device_xiaomi_camera -b main device/xiaomi/camera && \
 
 # --- Clone Vendor Tree ---
@@ -37,7 +37,7 @@ git clone --recurse-submodules https://github.com/MurtazaKolachi/kernel_xiaomi_a
 
 # --- Clone Hardware Tree ---
 rm -rf hardware/xiaomi
-git clone https://github.com/LineageOS/android_hardware_xiaomi -b lineage-23.2 hardware/xiaomi && \
+git clone https://github.com/LineageOS/android_hardware_xiaomi -b lineage-24.0 hardware/xiaomi && \
 #git clone https://github.com/Evolution-X-Devices/hardware_xiaomi -b bka hardware/xiaomi && \
 
 # --- Dolby ---
@@ -47,7 +47,7 @@ git clone https://github.com/Mi-Apollo/lunaris2_hardware_dolby -b 17 hardware/do
 
 # --- Device Settings ---
 rm -rf packages/resources/devicesettings
-git clone https://github.com/Mi-Apollo/android_packages_resources_devicesettings -b lineage-23.2 packages/resources/devicesettings && \
+git clone https://github.com/Mi-Apollo/android_packages_resources_devicesettings -b lineage-24.0 packages/resources/devicesettings && \
 
 # WFD repos
 # git clone https://github.com/PocoF3Releases/device_qcom_wfd device/qcom/wfd && \

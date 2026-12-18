@@ -36,7 +36,7 @@ git clone --recurse-submodules https://github.com/MurtazaKolachi/kernel_xiaomi_a
 
 # --- Clone Hardware Tree ---
 rm -rf hardware/xiaomi
-git clone https://github.com/LineageOS/android_hardware_xiaomi -b lineage-23.2 hardware/xiaomi && \
+git clone https://github.com/LineageOS/android_hardware_xiaomi -b lineage-24.0 hardware/xiaomi && \
 #git clone https://github.com/Evolution-X-Devices/hardware_xiaomi -b bka hardware/xiaomi && \ && \
 rm -rf hardware/xiaomi/megvii
 
@@ -47,7 +47,7 @@ git clone https://github.com/Mi-Apollo/lunaris2_hardware_dolby -b 17 hardware/do
 
 # --- Device Settings ---
 rm -rf packages/resources/devicesettings
-git clone https://github.com/Mi-Apollo/android_packages_resources_devicesettings -b lineage-23.2 packages/resources/devicesettings
+git clone https://github.com/Mi-Apollo/android_packages_resources_devicesettings -b lineage-24.0 packages/resources/devicesettings
 
 # Private Keys
 rm -rf vendor/lineage-priv/keys

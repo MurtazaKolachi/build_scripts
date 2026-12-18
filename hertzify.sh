@@ -37,7 +37,7 @@ git clone --recurse-submodules https://github.com/MurtazaKolachi/kernel_xiaomi_a
 
 # --- Clone Hardware Tree ---
 rm -rf hardware/xiaomi
-git clone https://github.com/LineageOS/android_hardware_xiaomi -b lineage-23.2 hardware/xiaomi && \
+git clone https://github.com/LineageOS/android_hardware_xiaomi -b lineage-24.0 hardware/xiaomi && \
 #git clone https://github.com/Evolution-X-Devices/hardware_xiaomi -b bka hardware/xiaomi && \
 
 # --- Dolby ---
@@ -47,7 +47,7 @@ git clone https://github.com/Mi-Apollo/lunaris2_hardware_dolby -b 17 hardware/do
 
 # --- Device Settings ---
 rm -rf packages/resources/devicesettings
-git clone https://github.com/Mi-Apollo/android_packages_resources_devicesettings -b lineage-23.2 packages/resources/devicesettings && \
+git clone https://github.com/Mi-Apollo/android_packages_resources_devicesettings -b lineage-24.0 packages/resources/devicesettings && \
 
 # Private Keys
 rm -rf vendor/lineage-priv/keys
@@ -62,14 +62,26 @@ rm -rf out/target/product/vanilla &&
 rm -rf out/target/product/gapps &&
 
 # =============================
-#  Build: Gapps
+#  Build: Vanilla & Gapps
 # =============================
 
-# --- GAPPS Build ---
+# --- Vanilla Build ---
 echo "===== Starting Vanilla Build ====="
 . build/envsetup.sh && \
 lunch hertzify_apollo-cp2a-user && \
 make installclean && \
-mka bacon
+mka bacon && \
+
+echo "===== Handling Vanilla Output ====="
+mv out/target/product/apollo out/target/product/vanilla && \
+
+# --- Gapps Build ---
+echo "===== Setting up for Gapps Build ====="
+mv device/xiaomi/apollo/gapps.txt device/xiaomi/apollo/hertzify_apollo.mk && \
+make installclean && \
+mka bacon && \
+
+echo "===== Handling Gapps Output ====="
+mv out/target/product/apollo out/target/product/gapps && \
 
 echo "===== Build completed successfully! ====="
