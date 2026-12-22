@@ -17,7 +17,8 @@ rm -rf packages/resources/devicesettings \
        vendor/aospa \
        device/qcom/common \
        system/core \
-       packages/modules/Connectivity
+       packages/modules/Connectivity \
+       hardware/interfaces
 
 # --- Init ROM repo ---
 repo init --depth=1 -u https://github.com/Project-PenguinOS/manifest.git -b celerity --git-lfs
@@ -73,6 +74,9 @@ git clone --depth=1 https://github.com/MurtazaKolachi/system_core -b penguin sys
 
 rm -rf packages/modules/Connectivity
 git clone --depth=1 https://github.com/MurtazaKolachi/packages_modules_Connectivity -b penguin packages/modules/Connectivity
+
+rm -rf hardware/interfaces
+git clone --depth=1 https://github.com/MurtazaKolachi/hardware_interfaces -b penguin hardware/interfaces
 
 # --- Private Keys ---
 rm -rf vendor/aospa-priv/keys
